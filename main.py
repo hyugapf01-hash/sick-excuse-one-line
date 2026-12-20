@@ -27,8 +27,12 @@ def main() -> None:
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(line)
+    # Self-check: what landed on disk is exactly the one line, no newline.
+    with open(out_path, encoding="utf-8") as f:
+        assert f.read() == line
 
 
 if __name__ == "__main__":
